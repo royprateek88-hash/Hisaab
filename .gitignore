@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build & PWA dev outputs
+dist/
+dev-dist/
+.vite/
+*.tsbuildinfo
+
+# Test reports & artifacts
+test-results/
+playwright-report/
+
+# Local environment files
+.env
+.env.*
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
