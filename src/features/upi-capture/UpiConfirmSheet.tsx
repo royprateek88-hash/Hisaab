@@ -146,12 +146,12 @@ export function UpiConfirmSheet({
           </div>
         )}
 
-        <div className="rounded-card bg-lime p-5 text-ink">
+        <div className="rounded-card bg-lime p-5 text-on-accent">
           <AmountText paise={parsed.amountPaise} size="hero" />
           <div className="mt-1 text-body font-medium">
             {noteText || t('paymentModes.upi')}
           </div>
-          <div className="text-caption text-ink opacity-80">
+          <div className="text-caption text-on-accent opacity-80">
             {effectiveDate} · {t('paymentModes.upi')}
             {parsed.bank ? ` · ${parsed.bank}` : ''}
           </div>

@@ -14,6 +14,7 @@ import {
   type CsvColumnMapping,
 } from '../../lib/csv-import';
 import { formatINR } from '../../lib/money';
+import { navigateBackOrFallback } from '../../lib/navigation';
 
 export function StatementImportPage() {
   const { t } = useTranslation();
@@ -70,7 +71,7 @@ export function StatementImportPage() {
       <header className="flex items-center gap-3">
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/more'))}
+          onClick={() => navigateBackOrFallback(navigate, '/more')}
           className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-pill bg-surface px-4 text-label font-medium text-ink"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -105,7 +106,7 @@ export function StatementImportPage() {
                 id="map-date"
                 value={mapping.dateCol}
                 onChange={(e) => setMapping((m) => ({ ...m, dateCol: Number(e.target.value) }))}
-                className="min-h-[48px] w-full rounded-input bg-white px-3 text-body text-ink"
+                className="min-h-[48px] w-full rounded-input bg-canvas px-3 text-body text-ink"
               >
                 {headers.map((h, i) => (
                   <option key={i} value={i}>
@@ -125,7 +126,7 @@ export function StatementImportPage() {
                 onChange={(e) =>
                   setMapping((m) => ({ ...m, descriptionCol: Number(e.target.value) }))
                 }
-                className="min-h-[48px] w-full rounded-input bg-white px-3 text-body text-ink"
+                className="min-h-[48px] w-full rounded-input bg-canvas px-3 text-body text-ink"
               >
                 {headers.map((h, i) => (
                   <option key={i} value={i}>
@@ -143,7 +144,7 @@ export function StatementImportPage() {
                 id="map-debit"
                 value={mapping.debitCol}
                 onChange={(e) => setMapping((m) => ({ ...m, debitCol: Number(e.target.value) }))}
-                className="min-h-[48px] w-full rounded-input bg-white px-3 text-body text-ink"
+                className="min-h-[48px] w-full rounded-input bg-canvas px-3 text-body text-ink"
               >
                 {headers.map((h, i) => (
                   <option key={i} value={i}>
@@ -161,7 +162,7 @@ export function StatementImportPage() {
                 id="import-cat"
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="min-h-[48px] w-full rounded-input bg-white px-3 text-body text-ink"
+                className="min-h-[48px] w-full rounded-input bg-canvas px-3 text-body text-ink"
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
@@ -199,7 +200,7 @@ export function StatementImportPage() {
                       <button
                         type="button"
                         onClick={() => void handleOneTapAdd(item)}
-                        className="pressable inline-flex min-h-[48px] items-center gap-1 rounded-pill bg-lime px-4 text-caption font-semibold text-ink"
+                        className="pressable inline-flex min-h-[48px] items-center gap-1 rounded-pill bg-lime px-4 text-caption font-semibold text-on-accent"
                       >
                         <Plus className="h-4 w-4" aria-hidden="true" />
                         <span>{t('importCsv.addOneTap')}</span>

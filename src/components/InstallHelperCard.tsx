@@ -53,7 +53,7 @@ export function InstallHelperCard() {
               await deferredPrompt.userChoice;
               setDeferredPrompt(null);
             }}
-            className="pressable min-h-[48px] flex-1 rounded-pill bg-ink px-4 text-caption font-medium text-white"
+            className="pressable min-h-[48px] flex-1 rounded-pill bg-ink-fill px-4 text-caption font-medium text-white"
           >
             {t('install.installButton')}
           </button>
@@ -61,7 +61,7 @@ export function InstallHelperCard() {
         <button
           type="button"
           onClick={() => setDismissed(true)}
-          className="pressable min-h-[48px] flex-1 rounded-pill bg-white px-4 text-caption font-medium text-ink"
+          className="pressable min-h-[48px] flex-1 rounded-pill bg-canvas px-4 text-caption font-medium text-ink"
         >
           {t('install.dismiss')}
         </button>

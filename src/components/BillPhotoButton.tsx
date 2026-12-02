@@ -17,7 +17,7 @@ export function BillPhotoButton({ photoId, tone = 'light', onView }: BillPhotoBu
   const toneClass =
     tone === 'dark'
       ? 'border border-white/25 bg-white/10 text-white'
-      : 'border border-black/15 bg-white text-ink';
+      : 'border border-line bg-canvas text-ink';
 
   return (
     <button

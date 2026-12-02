@@ -241,14 +241,14 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => openAddExpense(yesterdayIso)}
-              className="pressable min-h-[48px] rounded-pill bg-ink px-3 py-2 text-caption font-medium text-white"
+              className="pressable min-h-[48px] rounded-pill bg-ink-fill px-3 py-2 text-caption font-medium text-white"
             >
               {t('home.yesterdayNudgeAdd')}
             </button>
             <button
               type="button"
               onClick={() => void dismissYesterdayNudge(todayIso)}
-              className="pressable min-h-[48px] rounded-pill bg-white px-3 py-2 text-caption font-medium text-ink"
+              className="pressable min-h-[48px] rounded-pill bg-canvas px-3 py-2 text-caption font-medium text-ink"
             >
               {t('home.yesterdayNudgeDismiss')}
             </button>
@@ -321,7 +321,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => openEditExpense(item)}
-                  className="pressable flex min-h-[56px] w-full items-center justify-between gap-3 rounded-tile bg-white px-4 py-3 text-left"
+                  className="pressable flex min-h-[56px] w-full items-center justify-between gap-3 rounded-tile bg-canvas px-4 py-3 text-left"
                 >
                   <div className="min-w-0">
                     <div className="truncate text-body font-medium text-ink">

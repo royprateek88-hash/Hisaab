@@ -65,7 +65,7 @@ export function BudgetsPage() {
         <h1 className="text-title font-semibold text-ink">{t('budgets.title')}</h1>
       </header>
 
-      <section className="space-y-2 rounded-card bg-lime p-5 text-ink">
+      <section className="space-y-2 rounded-card bg-lime p-5 text-on-accent">
         <label htmlFor="total-budget" className="block text-label font-semibold">
           {t('budgets.totalLabel')}
         </label>
@@ -78,9 +78,9 @@ export function BudgetsPage() {
           value={totalInput}
           onChange={(e) => setTotalInput(e.target.value)}
           placeholder={t('budgets.limitPlaceholder')}
-          className="min-h-[48px] w-full rounded-input border border-ink/20 bg-white px-4 text-body text-ink"
+          className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
         />
-        <p className="text-caption text-ink opacity-80">{t('budgets.totalHint')}</p>
+        <p className="text-caption text-on-accent opacity-80">{t('budgets.totalHint')}</p>
       </section>
 
       <section className="space-y-3">
@@ -95,7 +95,7 @@ export function BudgetsPage() {
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill text-ink"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill text-on-accent"
                     style={{ backgroundColor: cat.color }}
                     aria-hidden="true"
                   >
@@ -116,7 +116,7 @@ export function BudgetsPage() {
                     setCatInputs((prev) => ({ ...prev, [cat.id]: e.target.value }))
                   }
                   placeholder={t('budgets.limitPlaceholder')}
-                  className="min-h-[48px] w-32 shrink-0 rounded-input border border-black/15 bg-white px-3 text-right text-body text-ink"
+                  className="min-h-[48px] w-32 shrink-0 rounded-input border border-line bg-canvas px-3 text-right text-body text-ink"
                 />
               </li>
             );

@@ -15,23 +15,23 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed bottom-3 left-1/2 z-40 w-[calc(100%-24px)] max-w-[440px] -translate-x-1/2 rounded-pill bg-ink-fill p-1.5 shadow-float print:hidden"
-      style={{ paddingBottom: 'max(6px, env(safe-area-inset-bottom))' }}
+      className="fixed inset-x-3 z-40 mx-auto max-w-[440px] rounded-pill bg-ink-fill p-1.5 shadow-float print:hidden"
+      style={{ bottom: 'max(12px, env(safe-area-inset-bottom))' }}
     >
       <ul className="grid grid-cols-4 gap-1">
         {NAV_ITEMS.map(({ to, labelKey, icon: Icon, end }) => (
-          <li key={to}>
+          <li key={to} className="min-w-0">
             <NavLink
               to={to}
               end={end}
               className={({ isActive }) =>
-                `pressable flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-pill px-2 py-1.5 text-caption font-medium transition-colors duration-200 ${
+                `pressable flex min-h-[52px] w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-pill px-1.5 py-1.5 text-caption font-medium transition-colors duration-200 ${
                   isActive ? 'bg-lime text-on-accent' : 'text-white opacity-85 hover:opacity-100'
                 }`
               }
             >
               <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span className="truncate leading-none">{t(labelKey)}</span>
+              <span className="max-w-full truncate leading-none">{t(labelKey)}</span>
             </NavLink>
           </li>
         ))}

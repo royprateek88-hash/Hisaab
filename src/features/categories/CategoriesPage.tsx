@@ -95,7 +95,7 @@ export function CategoriesPage() {
               <div className="flex flex-col gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill text-ink"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill text-on-accent"
                     style={{ backgroundColor: cat.color }}
                     aria-hidden="true"
                   >
@@ -168,7 +168,7 @@ export function CategoriesPage() {
                 setName(event.target.value);
               }}
               placeholder={t('categoryManager.namePlaceholder')}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
             {nameError && (
               <p className="text-caption font-medium text-danger" role="alert">
@@ -192,7 +192,7 @@ export function CategoriesPage() {
                     aria-label={iconKey}
                     onClick={() => setIcon(iconKey)}
                     className={`pressable flex min-h-[48px] items-center justify-center rounded-tile border-2 ${
-                      selected ? 'border-ink bg-lime text-ink' : 'border-transparent bg-surface text-ink'
+                      selected ? 'border-on-accent bg-lime text-on-accent' : 'border-transparent bg-surface text-ink'
                     }`}
                   >
                     <CategoryIcon name={iconKey} className="h-5 w-5" />

@@ -14,6 +14,7 @@ import { Button } from '../../components/Button';
 import { ProgressBar } from '../../components/ProgressBar';
 import { IPHONE_SHORTCUTS } from '../../config/shortcuts';
 import { formatINR } from '../../lib/money';
+import { navigateBackOrFallback } from '../../lib/navigation';
 import { detectPlatform } from '../../lib/platform';
 import { parseBankMessage } from '../../lib/sms-parser';
 
@@ -82,7 +83,7 @@ export function UpiGuidePage() {
       <header className="flex items-center gap-3">
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/more'))}
+          onClick={() => navigateBackOrFallback(navigate, '/more')}
           className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-pill bg-surface px-4 text-label font-medium text-ink"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -111,8 +112,8 @@ export function UpiGuidePage() {
         />
 
         {currentStep && (
-          <div className="space-y-4 rounded-tile bg-white p-5">
-            <div className="flex h-28 items-center justify-center rounded-input bg-lime text-ink">
+          <div className="space-y-4 rounded-tile bg-canvas p-5">
+            <div className="flex h-28 items-center justify-center rounded-input bg-lime text-on-accent">
               <div className="flex items-center gap-3 px-4 text-center">
                 <Smartphone className="h-9 w-9 shrink-0" aria-hidden="true" />
                 <span className="text-heading font-semibold">{currentStep.title}</span>
@@ -126,7 +127,7 @@ export function UpiGuidePage() {
                   href={IPHONE_SHORTCUTS.messagesAutomationUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-pill bg-ink px-4 py-2 text-label font-medium text-white"
+                  className="pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-pill bg-ink-fill px-4 py-2 text-label font-medium text-white"
                 >
                   <span>{t('guide.installShortcutAuto')}</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -177,7 +178,7 @@ export function UpiGuidePage() {
           onChange={(e) => handleRunTest(e.target.value)}
           placeholder={t('upi.pastePlaceholder')}
           aria-label={t('guide.testTitle')}
-          className="w-full rounded-input border border-black/15 bg-white p-3 text-body text-ink"
+          className="w-full rounded-input border border-line bg-canvas p-3 text-body text-ink"
         />
 
         <Button variant="surface" onClick={() => handleRunTest(SAMPLE_BANK_MSG)}>
@@ -185,7 +186,7 @@ export function UpiGuidePage() {
         </Button>
 
         {testResultPaise !== null && (
-          <div className="flex items-center gap-2 rounded-tile bg-green p-3 text-body font-semibold text-ink">
+          <div className="flex items-center gap-2 rounded-tile bg-green p-3 text-body font-semibold text-on-accent">
             <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span>{t('guide.testSuccess', { amount: formatINR(testResultPaise) })}</span>
           </div>

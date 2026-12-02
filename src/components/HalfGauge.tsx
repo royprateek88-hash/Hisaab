@@ -32,7 +32,7 @@ export function HalfGauge({ totalPaise, label, slices }: HalfGaugeProps) {
         <path
           d={`M ${centerX - radius} ${centerY} A ${radius} ${radius} 0 0 1 ${centerX + radius} ${centerY}`}
           fill="none"
-          stroke="#F2F2F2"
+          stroke="var(--color-canvas)"
           strokeWidth={strokeWidth}
           strokeLinecap="round"
         />

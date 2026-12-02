@@ -10,6 +10,7 @@
   --color-blue: #61A4F4;
   --color-muted: #6B6B6B;
   --color-muted-on-dark: #A8A8A8;
+  --color-border: rgba(32, 31, 31, 0.15);
   --color-danger: #C62828;
   --color-warning: #B45309;
   --color-success-text: #1F7A4D;
@@ -46,6 +47,7 @@
   --color-canvas: #121212;
   --color-surface: #1E1E1E;
   --color-muted: #B0B0B0;
+  --color-border: rgba(255, 255, 255, 0.18);
   --color-danger: #EF5350;
   --color-warning: #F59E0B;
   --color-success-text: #30E48D;

@@ -79,7 +79,7 @@ export function BankMessageSheet({ open, onClose, onParsed }: BankMessageSheetPr
               setText(e.target.value);
             }}
             placeholder={t('upi.pastePlaceholder')}
-            className="w-full rounded-input border border-black/15 bg-white p-3 text-body text-ink"
+            className="w-full rounded-input border border-line bg-canvas p-3 text-body text-ink"
           />
         </div>
 

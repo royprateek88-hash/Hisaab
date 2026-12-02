@@ -16,6 +16,7 @@ const config: Config = {
         blue: 'var(--color-blue)',
         muted: 'var(--color-muted)',
         'muted-dark': 'var(--color-muted-on-dark)',
+        line: 'var(--color-border)',
         danger: 'var(--color-danger)',
         warning: 'var(--color-warning)',
         'success-text': 'var(--color-success-text)',

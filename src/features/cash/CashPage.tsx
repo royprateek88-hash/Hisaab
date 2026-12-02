@@ -17,6 +17,7 @@ import {
 import { calculateCashInHandPaise } from '../../lib/cash';
 import { formatRelativeDay, toLocalISODate } from '../../lib/dates';
 import { rupeesToPaise } from '../../lib/money';
+import { navigateBackOrFallback } from '../../lib/navigation';
 
 type CashModalMode = 'opening' | 'added' | 'adjust' | null;
 
@@ -108,7 +109,7 @@ export function CashPage() {
       <header className="flex items-center gap-3">
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+          onClick={() => navigateBackOrFallback(navigate, '/')}
           className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-pill bg-surface px-4 text-label font-medium text-ink"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -185,7 +186,7 @@ export function CashPage() {
                 setErrorText(false);
                 setAmountInput(event.target.value);
               }}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
             {errorText && (
               <p className="text-caption font-medium text-danger" role="alert">
@@ -205,7 +206,7 @@ export function CashPage() {
                 value={noteInput}
                 onChange={(event) => setNoteInput(event.target.value)}
                 placeholder={t('cash.notePlaceholder')}
-                className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+                className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
               />
             </div>
           )}

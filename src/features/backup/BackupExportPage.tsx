@@ -25,6 +25,7 @@ import {
   filterExpensesByDateRange,
 } from '../../lib/export';
 import { formatINR } from '../../lib/money';
+import { navigateBackOrFallback } from '../../lib/navigation';
 
 function triggerDownload(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -119,7 +120,7 @@ export function BackupExportPage() {
       <header className="flex items-center gap-3 print:hidden">
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/more'))}
+          onClick={() => navigateBackOrFallback(navigate, '/more')}
           className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-pill bg-surface px-4 text-label font-medium text-ink"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -149,7 +150,7 @@ export function BackupExportPage() {
           className="sr-only"
           id="restore-json-input"
         />
-        <Button variant="surface" className="bg-white" onClick={() => restoreInputRef.current?.click()}>
+        <Button variant="surface" className="bg-canvas" onClick={() => restoreInputRef.current?.click()}>
           <Upload className="h-5 w-5" aria-hidden="true" />
           <span>{t('backup.restoreJson')}</span>
         </Button>
@@ -174,7 +175,7 @@ export function BackupExportPage() {
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-3 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-3 text-body text-ink"
             />
           </div>
           <div className="space-y-1">
@@ -186,7 +187,7 @@ export function BackupExportPage() {
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-3 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-3 text-body text-ink"
             />
           </div>
         </div>
@@ -196,11 +197,11 @@ export function BackupExportPage() {
             <Download className="h-5 w-5" aria-hidden="true" />
             <span>{t('backup.downloadCsv')}</span>
           </Button>
-          <Button variant="surface" className="bg-white" onClick={() => void handleDownloadExcel()}>
+          <Button variant="surface" className="bg-canvas" onClick={() => void handleDownloadExcel()}>
             <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />
             <span>{t('backup.downloadExcel')}</span>
           </Button>
-          <Button variant="surface" className="bg-white" onClick={handlePrintPdf}>
+          <Button variant="surface" className="bg-canvas" onClick={handlePrintPdf}>
             <Printer className="h-5 w-5" aria-hidden="true" />
             <span>{t('backup.printPdf')}</span>
           </Button>
@@ -211,7 +212,7 @@ export function BackupExportPage() {
         <h2 className="text-heading font-semibold text-danger">{t('backup.dangerZone')}</h2>
         <Button
           variant="surface"
-          className="bg-white text-danger"
+          className="bg-canvas text-danger"
           onClick={() => setDeleteDialogOpen(true)}
         >
           <Trash2 className="h-5 w-5" aria-hidden="true" />
@@ -220,13 +221,13 @@ export function BackupExportPage() {
       </section>
 
       {/* Clean Print / PDF View */}
-      <section className="hidden space-y-4 print:block">
-        <h1 className="text-title font-bold text-ink">
+      <section className="hidden space-y-4 print:block print:text-black">
+        <h1 className="text-title font-bold text-ink print:text-black">
           {t('appName')} ({fromDate} – {toDate})
         </h1>
         <table className="w-full border-collapse text-left text-caption">
           <thead>
-            <tr className="border-b-2 border-ink">
+            <tr className="border-b-2 border-ink print:border-black">
               <th className="py-2 pr-3">{t('add.date')}</th>
               <th className="py-2 pr-3">{t('add.pickCategory')}</th>
               <th className="py-2 pr-3">{t('add.note')}</th>

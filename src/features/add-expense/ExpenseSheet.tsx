@@ -285,7 +285,7 @@ export function ExpenseSheet({
                 type="button"
                 disabled={listening}
                 onClick={() => void handleVoiceEntry()}
-                className="pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-pill bg-ink px-3 text-caption font-medium text-white disabled:opacity-60"
+                className="pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-pill bg-ink-fill px-3 text-caption font-medium text-white disabled:opacity-60"
               >
                 <Mic className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>{listening ? t('add.voiceListening') : t('add.voiceSpeak')}</span>
@@ -295,7 +295,7 @@ export function ExpenseSheet({
         )}
 
         {voiceHeard && (
-          <div role="status" className="rounded-tile bg-green px-4 py-2.5 text-caption font-medium text-ink">
+          <div role="status" className="rounded-tile bg-green px-4 py-2.5 text-caption font-medium text-on-accent">
             {t('add.voiceConfirm', { text: voiceHeard })}
           </div>
         )}
@@ -377,8 +377,8 @@ export function ExpenseSheet({
                         onClick={() => setPaymentMode(mode)}
                         className={`pressable min-h-[48px] rounded-pill border-2 px-2 text-caption font-medium ${
                           active
-                            ? 'border-ink bg-lime text-ink'
-                            : 'border-transparent bg-white text-ink'
+                            ? 'border-on-accent bg-lime text-on-accent'
+                            : 'border-transparent bg-canvas text-ink'
                         }`}
                       >
                         {t(`paymentModes.${mode}`)}
@@ -398,7 +398,7 @@ export function ExpenseSheet({
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
                   placeholder={t('add.notePlaceholder')}
-                  className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+                  className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
                 />
               </div>
 
@@ -411,7 +411,7 @@ export function ExpenseSheet({
                   type="date"
                   value={date}
                   onChange={(event) => setDate(event.target.value)}
-                  className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+                  className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
                 />
               </div>
 
@@ -439,14 +439,14 @@ export function ExpenseSheet({
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="pressable min-h-[48px] rounded-pill bg-white px-4 text-caption font-medium text-ink"
+                        className="pressable min-h-[48px] rounded-pill bg-canvas px-4 text-caption font-medium text-ink"
                       >
                         {t('add.changePhoto')}
                       </button>
                       <button
                         type="button"
                         onClick={handleRemovePhoto}
-                        className="pressable min-h-[48px] rounded-pill bg-white px-4 text-caption font-medium text-danger"
+                        className="pressable min-h-[48px] rounded-pill bg-canvas px-4 text-caption font-medium text-danger"
                       >
                         {t('add.removePhoto')}
                       </button>
@@ -456,7 +456,7 @@ export function ExpenseSheet({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-pill bg-white px-4 text-label font-medium text-ink"
+                    className="pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-pill bg-canvas px-4 text-label font-medium text-ink"
                   >
                     <Camera className="h-5 w-5" aria-hidden="true" />
                     <span>{t('add.attachPhoto')}</span>

@@ -38,7 +38,7 @@ export function InsightsPage() {
       <div className="animate-page-enter space-y-5">
         <h1 className="text-title font-semibold text-ink">{t('insights.title')}</h1>
         <div className="flex flex-col items-center justify-center gap-3 rounded-card bg-surface px-6 py-12 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-pill bg-lime text-ink">
+          <span className="flex h-14 w-14 items-center justify-center rounded-pill bg-lime text-on-accent">
             <BarChart3 className="h-7 w-7" aria-hidden="true" />
           </span>
           <h2 className="text-heading font-semibold text-ink">{t('insights.emptyTitle')}</h2>
@@ -80,7 +80,7 @@ export function InsightsPage() {
             {summary.categorySlices.map((slice) => (
               <li
                 key={slice.categoryId}
-                className="flex items-center justify-between gap-3 rounded-tile bg-white px-4 py-2.5"
+                className="flex items-center justify-between gap-3 rounded-tile bg-canvas px-4 py-2.5"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
@@ -100,7 +100,7 @@ export function InsightsPage() {
       </section>
 
       {(summary.biggestCategoryChange || summary.biggestThisWeek) && (
-        <section className="space-y-2 rounded-card bg-lime p-5 text-ink">
+        <section className="space-y-2 rounded-card bg-lime p-5 text-on-accent">
           {summary.biggestCategoryChange && (
             <p className="text-body font-medium">
               {t(
@@ -139,7 +139,7 @@ export function InsightsPage() {
         {budgetedCategories.length === 0 ? (
           <Link
             to="/budgets"
-            className="pressable flex min-h-[56px] items-center justify-center rounded-pill bg-ink px-5 py-3 text-label font-medium text-white"
+            className="pressable flex min-h-[56px] items-center justify-center rounded-pill bg-ink-fill px-5 py-3 text-label font-medium text-white"
           >
             {t('insights.setBudgetsCta')}
           </Link>

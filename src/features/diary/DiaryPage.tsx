@@ -164,7 +164,7 @@ export function DiaryPage() {
             aria-pressed={viewMode === 'calendar'}
             onClick={() => setViewMode('calendar')}
             className={`min-h-[40px] rounded-pill px-4 text-caption font-medium ${
-              viewMode === 'calendar' ? 'bg-ink text-white' : 'text-ink'
+              viewMode === 'calendar' ? 'bg-ink-fill text-white' : 'text-ink'
             }`}
           >
             {t('diary.calendarView')}
@@ -174,7 +174,7 @@ export function DiaryPage() {
             aria-pressed={viewMode === 'list'}
             onClick={() => setViewMode('list')}
             className={`min-h-[40px] rounded-pill px-4 text-caption font-medium ${
-              viewMode === 'list' ? 'bg-ink text-white' : 'text-ink'
+              viewMode === 'list' ? 'bg-ink-fill text-white' : 'text-ink'
             }`}
           >
             {t('diary.listView')}
@@ -264,7 +264,7 @@ export function DiaryPage() {
           />
 
           <section className="space-y-3">
-            <div className="flex items-baseline justify-between gap-2 border-b border-black/10 pb-2">
+            <div className="flex items-baseline justify-between gap-2 border-b border-line pb-2">
               <h2 className="text-heading font-semibold text-ink">
                 {formatDayHeading(selectedDate, language)}
               </h2>
@@ -282,7 +282,7 @@ export function DiaryPage() {
         </div>
       ) : dayGroups.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-card bg-surface px-6 py-12 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-pill bg-lime text-ink">
+          <span className="flex h-14 w-14 items-center justify-center rounded-pill bg-lime text-on-accent">
             <BookOpenText className="h-7 w-7" aria-hidden="true" />
           </span>
           <h2 className="text-heading font-semibold text-ink">
@@ -296,7 +296,7 @@ export function DiaryPage() {
         <div className="space-y-5">
           {dayGroups.map((group) => (
             <section key={group.date} className="space-y-2.5">
-              <div className="flex items-baseline justify-between gap-2 border-b border-black/10 pb-1.5">
+              <div className="flex items-baseline justify-between gap-2 border-b border-line pb-1.5">
                 <h2 className="text-heading font-semibold text-ink">
                   {formatDayHeading(group.date, language)}
                 </h2>

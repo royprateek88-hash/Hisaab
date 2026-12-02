@@ -42,12 +42,12 @@ export function CalendarGrid({
           const hasEntries = datesWithEntries.has(isoDate);
 
           const toneClass = isSelected
-            ? 'bg-ink text-white font-semibold'
+            ? 'bg-ink-fill text-white font-semibold'
             : hasEntries
-              ? 'bg-lime text-ink font-semibold'
+              ? 'bg-lime text-on-accent font-semibold'
               : 'bg-surface text-ink';
 
-          const ringClass = isToday && !isSelected ? 'ring-2 ring-ink ring-offset-1' : '';
+          const ringClass = isToday && !isSelected ? 'ring-2 ring-ink ring-offset-1 ring-offset-canvas' : '';
 
           return (
             <button

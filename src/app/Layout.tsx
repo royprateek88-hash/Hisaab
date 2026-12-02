@@ -125,7 +125,10 @@ export function Layout({ children }: { children: ReactNode }) {
         openUpiConfirm,
       }}
     >
-      <div className="mx-auto min-h-dvh w-full max-w-[480px] bg-canvas px-5 pb-28 pt-5 text-ink">
+      <div
+        className="mx-auto min-h-dvh w-full max-w-[480px] bg-canvas px-5 pt-5 text-ink"
+        style={{ paddingBottom: 'calc(7rem + env(safe-area-inset-bottom))' }}
+      >
         {readingScreenshot && (
           <div
             role="status"

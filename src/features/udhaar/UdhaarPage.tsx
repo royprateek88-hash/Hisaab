@@ -16,6 +16,7 @@ import {
 import type { UdhaarDirection, UdhaarRecord } from '../../db/schema';
 import { toLocalISODate } from '../../lib/dates';
 import { formatINR, paiseToRupees, rupeesToPaise } from '../../lib/money';
+import { navigateBackOrFallback } from '../../lib/navigation';
 import { computeUdhaarTotals, getUdhaarRemainingPaise } from '../../lib/udhaar';
 
 type UdhaarTab = 'active' | 'history';
@@ -110,7 +111,7 @@ export function UdhaarPage() {
       <header className="flex items-center gap-3">
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+          onClick={() => navigateBackOrFallback(navigate, '/')}
           className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-pill bg-surface px-4 text-label font-medium text-ink"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -119,7 +120,7 @@ export function UdhaarPage() {
         <h1 className="text-title font-semibold text-ink">{t('udhaar.title')}</h1>
       </header>
 
-      <section className="rounded-card bg-green p-5 text-ink">
+      <section className="rounded-card bg-green p-5 text-on-accent">
         <p className="text-body font-semibold">
           {t('udhaar.summary', {
             lent: formatINR(totals.othersOweYouPaise),
@@ -139,7 +140,7 @@ export function UdhaarPage() {
           aria-selected={tab === 'active'}
           onClick={() => setTab('active')}
           className={`min-h-[44px] rounded-pill px-4 text-label font-medium ${
-            tab === 'active' ? 'bg-ink text-white' : 'text-ink'
+            tab === 'active' ? 'bg-ink-fill text-white' : 'text-ink'
           }`}
         >
           {t('udhaar.activeTab')} ({activeRecords.length})
@@ -150,7 +151,7 @@ export function UdhaarPage() {
           aria-selected={tab === 'history'}
           onClick={() => setTab('history')}
           className={`min-h-[44px] rounded-pill px-4 text-label font-medium ${
-            tab === 'history' ? 'bg-ink text-white' : 'text-ink'
+            tab === 'history' ? 'bg-ink-fill text-white' : 'text-ink'
           }`}
         >
           {t('udhaar.historyTab')} ({settledRecords.length})
@@ -175,7 +176,7 @@ export function UdhaarPage() {
                         <span className="text-heading font-semibold text-ink">{rec.person}</span>
                         <span
                           className={`rounded-pill px-2.5 py-0.5 text-caption font-medium ${
-                            isLent ? 'bg-green text-ink' : 'bg-ink text-white'
+                            isLent ? 'bg-green text-on-accent' : 'bg-ink-fill text-white'
                           }`}
                         >
                           {isLent ? t('udhaar.lentShort') : t('udhaar.borrowedShort')}
@@ -204,14 +205,14 @@ export function UdhaarPage() {
                     <button
                       type="button"
                       onClick={() => openSettle(rec)}
-                      className="pressable min-h-[48px] flex-1 rounded-pill bg-white px-4 text-caption font-medium text-ink"
+                      className="pressable min-h-[48px] flex-1 rounded-pill bg-canvas px-4 text-caption font-medium text-ink"
                     >
                       {t('udhaar.partialSettle')}
                     </button>
                     <button
                       type="button"
                       onClick={() => void handleFullSettle(rec)}
-                      className="pressable inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-pill bg-ink px-4 text-caption font-medium text-white"
+                      className="pressable inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-pill bg-ink-fill px-4 text-caption font-medium text-white"
                     >
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       <span>{t('udhaar.markSettled')}</span>
@@ -270,7 +271,7 @@ export function UdhaarPage() {
                 setPerson(e.target.value);
               }}
               placeholder={t('udhaar.personPlaceholder')}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
             {formError === 'person' && (
               <p className="text-caption font-medium text-danger" role="alert">
@@ -294,7 +295,7 @@ export function UdhaarPage() {
                 setFormError(null);
                 setAmountInput(e.target.value);
               }}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
             {formError === 'amount' && (
               <p className="text-caption font-medium text-danger" role="alert">
@@ -317,7 +318,7 @@ export function UdhaarPage() {
                     aria-pressed={active}
                     onClick={() => setDirection(dir)}
                     className={`pressable min-h-[48px] rounded-pill border-2 px-3 py-2 text-caption font-medium ${
-                      active ? 'border-ink bg-lime text-ink' : 'border-transparent bg-surface text-ink'
+                      active ? 'border-on-accent bg-lime text-on-accent' : 'border-transparent bg-surface text-ink'
                     }`}
                   >
                     {t(`udhaar.${dir}`)}
@@ -337,7 +338,7 @@ export function UdhaarPage() {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-3 text-body text-ink"
+                className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-3 text-body text-ink"
               />
             </div>
 
@@ -350,7 +351,7 @@ export function UdhaarPage() {
                 type="date"
                 value={remindOn}
                 onChange={(e) => setRemindOn(e.target.value)}
-                className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-3 text-body text-ink"
+                className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-3 text-body text-ink"
               />
             </div>
           </div>
@@ -364,7 +365,7 @@ export function UdhaarPage() {
               type="text"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
           </div>
 
@@ -395,7 +396,7 @@ export function UdhaarPage() {
                 setSettleError(false);
                 setSettleInput(e.target.value);
               }}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
             {settleError && (
               <p className="text-caption font-medium text-danger" role="alert">

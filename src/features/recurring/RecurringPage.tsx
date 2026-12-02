@@ -133,7 +133,7 @@ export function RecurringPage() {
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill text-ink"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill text-on-accent"
                       style={{ backgroundColor: cat.color }}
                       aria-hidden="true"
                     >
@@ -207,7 +207,7 @@ export function RecurringPage() {
                 setAmountError(false);
                 setAmountInput(e.target.value);
               }}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
             {amountError && (
               <p className="text-caption font-medium text-danger" role="alert">
@@ -224,7 +224,7 @@ export function RecurringPage() {
               id="rec-category"
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-3 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-3 text-body text-ink"
             >
               {visibleCategories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -248,7 +248,7 @@ export function RecurringPage() {
                     aria-pressed={active}
                     onClick={() => setFrequency(freq)}
                     className={`pressable min-h-[48px] rounded-pill border-2 px-2 text-caption font-medium ${
-                      active ? 'border-ink bg-lime text-ink' : 'border-transparent bg-surface text-ink'
+                      active ? 'border-on-accent bg-lime text-on-accent' : 'border-transparent bg-surface text-ink'
                     }`}
                   >
                     {t(`recurring.${freq}`)}
@@ -272,7 +272,7 @@ export function RecurringPage() {
                     aria-pressed={active}
                     onClick={() => setPaymentMode(mode)}
                     className={`pressable min-h-[48px] rounded-pill border-2 px-2 text-caption font-medium ${
-                      active ? 'border-ink bg-lime text-ink' : 'border-transparent bg-surface text-ink'
+                      active ? 'border-on-accent bg-lime text-on-accent' : 'border-transparent bg-surface text-ink'
                     }`}
                   >
                     {t(`paymentModes.${mode}`)}
@@ -292,7 +292,7 @@ export function RecurringPage() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder={t('add.notePlaceholder')}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
           </div>
 
@@ -305,7 +305,7 @@ export function RecurringPage() {
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="min-h-[48px] w-full rounded-input border border-black/15 bg-white px-4 text-body text-ink"
+              className="min-h-[48px] w-full rounded-input border border-line bg-canvas px-4 text-body text-ink"
             />
           </div>
 
