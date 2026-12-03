@@ -131,12 +131,19 @@ export function HomePage() {
       </header>
 
       <HeroCard className="space-y-3">
+        <AmountText paise={todayTotalPaise} size="hero" />
+        <p className="text-body font-medium text-on-accent">{t('home.todaySpentLabel')}</p>
+
         {budgetEval && totalBudgetPaise ? (
-          <>
-            <div className="flex items-baseline gap-2">
-              <span className="text-hero font-light leading-none">{budgetEval.percent}%</span>
+          <div className="space-y-2 border-t border-on-accent/15 pt-3">
+            <div className="flex items-baseline justify-between gap-2 text-caption text-on-accent">
+              <span className="font-medium">
+                {t('home.monthLabel')}: <AmountText paise={monthTotalPaise} size="body" />
+              </span>
+              <span className="font-semibold">
+                {budgetEval.percent}% · {t('home.budgetUsedLabel')}
+              </span>
             </div>
-            <p className="text-body font-medium text-on-accent">{t('home.budgetUsedLabel')}</p>
             <ProgressBar
               value={budgetEval.percent}
               tone={
@@ -154,21 +161,13 @@ export function HomePage() {
                 limit: formatINR(totalBudgetPaise),
               })}
             </p>
-          </>
+          </div>
         ) : (
-          <>
-            <AmountText paise={monthTotalPaise} size="hero" />
-            <p className="text-body font-medium text-on-accent">{t('home.monthSpentLabel')}</p>
-          </>
+          <p className="text-caption text-on-accent opacity-80">
+            {t('home.monthLabel')}: <AmountText paise={monthTotalPaise} size="body" />
+          </p>
         )}
-        <p className="text-caption text-on-accent opacity-80">
-          {t('home.todayLabel')}: <AmountText paise={todayTotalPaise} size="body" />
-        </p>
       </HeroCard>
-
-      <Button variant="lime" onClick={() => openAddExpense()}>
-        {t('actions.addExpense')}
-      </Button>
 
       <Button
         variant="surface"

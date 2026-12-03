@@ -15,9 +15,17 @@ export interface ExpensePrefill {
   paymentMode?: PaymentMode;
 }
 
+export interface OpenAddExpenseOptions {
+  startVoice?: boolean;
+}
+
 export interface AppFeedbackContextValue {
   showSnackbar: (payload: SnackbarPayload) => void;
-  openAddExpense: (defaultDate?: string, prefill?: ExpensePrefill) => void;
+  openAddExpense: (
+    defaultDate?: string,
+    prefill?: ExpensePrefill,
+    options?: OpenAddExpenseOptions,
+  ) => void;
   openEditExpense: (expense: ExpenseRecord) => void;
   openBankMessage: () => void;
   openUpiConfirm: (candidate: UpiCaptureCandidate) => void;

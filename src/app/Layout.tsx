@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { Mic, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Snackbar } from '../components/Snackbar';
@@ -13,9 +14,11 @@ import { computeMessageFingerprint } from '../lib/fingerprint';
 import { extractTextFromScreenshot } from '../lib/ocr';
 import { consumePendingSharedImage } from '../lib/shareStorage';
 import { parseBankMessage } from '../lib/sms-parser';
+import { isSpeechRecognitionSupported } from '../lib/speech';
 import {
   AppFeedbackContext,
   type ExpensePrefill,
+  type OpenAddExpenseOptions,
   type SnackbarPayload,
 } from './appFeedbackContext';
 import { BottomNav } from './BottomNav';
@@ -30,6 +33,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const [editingExpense, setEditingExpense] = useState<ExpenseRecord | null>(null);
   const [defaultDate, setDefaultDate] = useState<string | undefined>(undefined);
   const [prefill, setPrefill] = useState<ExpensePrefill | undefined>(undefined);
+  const [autoStartVoice, setAutoStartVoice] = useState(false);
 
   const [bankSheetOpen, setBankSheetOpen] = useState(false);
   const [upiCandidate, setUpiCandidate] = useState<UpiCaptureCandidate | null>(null);
@@ -39,17 +43,22 @@ export function Layout({ children }: { children: ReactNode }) {
     setSnackbar(payload);
   }, []);
 
-  const openAddExpense = useCallback((date?: string, nextPrefill?: ExpensePrefill) => {
-    setEditingExpense(null);
-    setDefaultDate(date);
-    setPrefill(nextPrefill);
-    setSheetOpen(true);
-  }, []);
+  const openAddExpense = useCallback(
+    (date?: string, nextPrefill?: ExpensePrefill, options?: OpenAddExpenseOptions) => {
+      setEditingExpense(null);
+      setDefaultDate(date);
+      setPrefill(nextPrefill);
+      setAutoStartVoice(Boolean(options?.startVoice));
+      setSheetOpen(true);
+    },
+    [],
+  );
 
   const openEditExpense = useCallback((expense: ExpenseRecord) => {
     setEditingExpense(expense);
     setDefaultDate(undefined);
     setPrefill(undefined);
+    setAutoStartVoice(false);
     setSheetOpen(true);
   }, []);
 
@@ -127,24 +136,57 @@ export function Layout({ children }: { children: ReactNode }) {
     >
       <div
         className="mx-auto min-h-dvh w-full max-w-[480px] bg-canvas px-5 pt-5 text-ink"
-        style={{ paddingBottom: 'calc(7rem + env(safe-area-inset-bottom))' }}
+        style={{ paddingBottom: 'calc(10.5rem + env(safe-area-inset-bottom))' }}
       >
         {readingScreenshot && (
           <div
             role="status"
-            className="mb-4 rounded-card bg-lime px-4 py-3 text-body font-medium text-ink"
+            className="mb-4 rounded-card bg-lime px-4 py-3 text-body font-medium text-on-accent"
           >
             {t('home.readingScreenshot')}
           </div>
         )}
         <main>{children}</main>
+        {!sheetOpen && !bankSheetOpen && !upiCandidate && (
+          <div
+            className="pointer-events-none fixed inset-x-0 z-30 mx-auto flex max-w-[480px] items-center justify-end gap-2.5 px-5 print:hidden"
+            style={{ bottom: 'calc(84px + env(safe-area-inset-bottom))' }}
+          >
+            <button
+              type="button"
+              onClick={() => openAddExpense()}
+              className="pressable pointer-events-auto inline-flex min-h-[52px] items-center gap-2 rounded-pill bg-lime px-5 text-label font-semibold text-on-accent shadow-float"
+            >
+              <Plus className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>{t('actions.addExpense').replace(/^\+\s*/, '')}</span>
+            </button>
+            <button
+              type="button"
+              aria-label={t('add.voiceSpeak')}
+              onClick={() => {
+                if (!isSpeechRecognitionSupported()) {
+                  showSnackbar({ message: t('add.voiceUnsupported') });
+                  return;
+                }
+                openAddExpense(undefined, undefined, { startVoice: true });
+              }}
+              className="pressable pointer-events-auto flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-pill bg-ink-fill text-white shadow-float"
+            >
+              <Mic className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
         <BottomNav />
         <ExpenseSheet
           open={sheetOpen}
           editingExpense={editingExpense}
           defaultDate={defaultDate}
           prefill={prefill}
-          onClose={() => setSheetOpen(false)}
+          autoStartVoice={autoStartVoice}
+          onClose={() => {
+            setSheetOpen(false);
+            setAutoStartVoice(false);
+          }}
           onOpenBankMessage={() => {
             setSheetOpen(false);
             setBankSheetOpen(true);

@@ -22,7 +22,11 @@ import type { ExpenseRecord, PaymentMode } from '../../db/schema';
 import { toLocalISODate } from '../../lib/dates';
 import { formatINR, paiseToRupees, rupeesToPaise } from '../../lib/money';
 import { compressBillPhoto, type CompressedPhoto } from '../../lib/photo';
-import { isSpeechRecognitionSupported, listenForExpenseTranscript } from '../../lib/speech';
+import {
+  isSpeechRecognitionSupported,
+  listenForExpenseTranscript,
+  SpeechInputError,
+} from '../../lib/speech';
 import { parseVoiceExpense } from '../../lib/voice-parser';
 
 export interface ExpenseSheetProps {
@@ -30,6 +34,7 @@ export interface ExpenseSheetProps {
   editingExpense: ExpenseRecord | null;
   defaultDate?: string;
   prefill?: ExpensePrefill;
+  autoStartVoice?: boolean;
   onClose: () => void;
   onOpenBankMessage?: () => void;
   onFeedback: (message: string, onUndo?: () => void) => void;
@@ -42,6 +47,7 @@ export function ExpenseSheet({
   editingExpense,
   defaultDate,
   prefill,
+  autoStartVoice = false,
   onClose,
   onOpenBankMessage,
   onFeedback,
@@ -67,16 +73,22 @@ export function ExpenseSheet({
   const [photoError, setPhotoError] = useState(false);
 
   const [listening, setListening] = useState(false);
+  const [voiceInterim, setVoiceInterim] = useState('');
   const [voiceHeard, setVoiceHeard] = useState<string | null>(null);
-  const [voiceError, setVoiceError] = useState(false);
+  const [voiceErrorMsg, setVoiceErrorMsg] = useState<string | null>(null);
   const [usedVoice, setUsedVoice] = useState(false);
+  const voiceAbortRef = useRef<AbortController | null>(null);
   const speechSupported = isSpeechRecognitionSupported();
 
   const existingPhotoUrl = usePhotoUrl(photoRemoved ? undefined : existingPhotoId);
   const activePreviewUrl = pendingPreviewUrl ?? existingPhotoUrl;
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      voiceAbortRef.current?.abort();
+      voiceAbortRef.current = null;
+      return;
+    }
     setAmountError(false);
     setPhotoError(false);
     setSaving(false);
@@ -84,8 +96,9 @@ export function ExpenseSheet({
     setPendingPreviewUrl(null);
     setPhotoRemoved(false);
     setListening(false);
+    setVoiceInterim('');
     setVoiceHeard(null);
-    setVoiceError(false);
+    setVoiceErrorMsg(null);
     setUsedVoice(false);
 
     if (editingExpense) {
@@ -234,14 +247,27 @@ export function ExpenseSheet({
   }
 
   async function handleVoiceEntry() {
-    setVoiceError(false);
+    if (listening) {
+      voiceAbortRef.current?.abort();
+      return;
+    }
+
+    const controller = new AbortController();
+    voiceAbortRef.current = controller;
+
+    setVoiceErrorMsg(null);
     setVoiceHeard(null);
+    setVoiceInterim('');
     setListening(true);
+
     try {
-      const transcript = await listenForExpenseTranscript(language === 'hi' ? 'hi-IN' : 'en-IN');
+      const transcript = await listenForExpenseTranscript(language === 'hi' ? 'hi-IN' : 'en-IN', {
+        onInterim: (interim) => setVoiceInterim(interim),
+        signal: controller.signal,
+      });
       const parsed = parseVoiceExpense(transcript);
       if (!parsed) {
-        setVoiceError(true);
+        setVoiceErrorMsg(transcript.trim() ? t('add.voiceRetry') : t('add.voiceNoSpeech'));
         return;
       }
       const rupees = paiseToRupees(parsed.amountPaise);
@@ -249,17 +275,38 @@ export function ExpenseSheet({
       if (parsed.categoryId) {
         setCategoryId(parsed.categoryId);
       }
+      if (parsed.paymentMode) {
+        setPaymentMode(parsed.paymentMode);
+      }
       setNote(parsed.note);
       setDetailsOpen(true);
       setVoiceHeard(transcript);
       setUsedVoice(true);
       setAmountError(false);
-    } catch {
-      setVoiceError(true);
+    } catch (err) {
+      if (err instanceof SpeechInputError && err.code === 'not-allowed') {
+        setVoiceErrorMsg(t('add.voiceMicPermission'));
+      } else if (err instanceof SpeechInputError && err.code === 'no-speech') {
+        setVoiceErrorMsg(t('add.voiceNoSpeech'));
+      } else {
+        setVoiceErrorMsg(t('add.voiceRetry'));
+      }
     } finally {
+      if (voiceAbortRef.current === controller) {
+        voiceAbortRef.current = null;
+      }
+      setVoiceInterim('');
       setListening(false);
     }
   }
+
+  useEffect(() => {
+    if (open && autoStartVoice && !editingExpense && speechSupported) {
+      void handleVoiceEntry();
+    }
+    // Only auto-start once when the sheet opens with autoStartVoice
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, autoStartVoice, editingExpense]);
 
   return (
     <Sheet
@@ -283,25 +330,32 @@ export function ExpenseSheet({
             {speechSupported && (
               <button
                 type="button"
-                disabled={listening}
+                aria-pressed={listening}
                 onClick={() => void handleVoiceEntry()}
-                className="pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-pill bg-ink-fill px-3 text-caption font-medium text-white disabled:opacity-60"
+                className={`pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-pill px-3 text-caption font-medium ${
+                  listening ? 'bg-lime text-on-accent' : 'bg-ink-fill text-white'
+                }`}
               >
                 <Mic className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>{listening ? t('add.voiceListening') : t('add.voiceSpeak')}</span>
+                <span>{listening ? t('add.voiceTapToStop') : t('add.voiceSpeak')}</span>
               </button>
             )}
           </div>
         )}
 
+        {listening && (
+          <div role="status" className="rounded-tile bg-surface px-4 py-2.5 text-caption text-ink">
+            {voiceInterim ? `“${voiceInterim}”` : t('add.voiceListening')}
+          </div>
+        )}
         {voiceHeard && (
           <div role="status" className="rounded-tile bg-green px-4 py-2.5 text-caption font-medium text-on-accent">
             {t('add.voiceConfirm', { text: voiceHeard })}
           </div>
         )}
-        {voiceError && (
+        {voiceErrorMsg && (
           <p role="alert" className="text-caption font-medium text-danger">
-            {t('add.voiceRetry')}
+            {voiceErrorMsg}
           </p>
         )}
 

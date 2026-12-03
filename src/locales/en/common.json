@@ -60,13 +60,19 @@
     "voiceSpeak": "Speak",
     "voiceListening": "Listening… say e.g. \"200 sabzi\"",
     "voiceConfirm": "Heard \"{{text}}\" — check and tap Save",
-    "voiceRetry": "Could not understand an amount. Try e.g. \"200 sabzi\"."
+    "voiceRetry": "Could not understand an amount. Try e.g. \"200 sabzi\".",
+    "voiceMicPermission": "Microphone access denied. Allow mic permission and try again.",
+    "voiceNoSpeech": "Did not hear anything. Tap Speak and try again.",
+    "voiceUnsupported": "Voice input is not supported in this browser.",
+    "voiceTapToStop": "Tap to stop"
   },
   "home": {
     "title": "Home",
     "emptyTitle": "Your expense diary is ready",
     "emptyBody": "Tap + Add expense to log your first entry. Your data stays private on this device.",
+    "todaySpentLabel": "spent today",
     "monthSpentLabel": "spent this month",
+    "monthLabel": "This month",
     "budgetUsedLabel": "of monthly budget used",
     "budgetSpentOf": "{{spent}} spent of {{limit}}",
     "todayLabel": "Today",
