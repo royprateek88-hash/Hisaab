@@ -136,7 +136,12 @@ export function Layout({ children }: { children: ReactNode }) {
     >
       <div
         className="mx-auto min-h-dvh w-full max-w-[480px] bg-canvas px-5 pt-5 text-ink"
-        style={{ paddingBottom: 'calc(10.5rem + env(safe-area-inset-bottom))' }}
+        style={{
+          paddingBottom:
+            location.pathname === '/'
+              ? 'calc(10.5rem + env(safe-area-inset-bottom))'
+              : 'calc(7rem + env(safe-area-inset-bottom))',
+        }}
       >
         {readingScreenshot && (
           <div
@@ -147,7 +152,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         )}
         <main>{children}</main>
-        {!sheetOpen && !bankSheetOpen && !upiCandidate && (
+        {location.pathname === '/' && !sheetOpen && !bankSheetOpen && !upiCandidate && (
           <div
             className="pointer-events-none fixed inset-x-0 z-30 mx-auto flex max-w-[480px] items-center justify-end gap-2.5 px-5 print:hidden"
             style={{ bottom: 'calc(84px + env(safe-area-inset-bottom))' }}
