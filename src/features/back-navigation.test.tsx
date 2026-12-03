@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppFeedbackContext, type AppFeedbackContextValue } from '../app/appFeedbackContext';
@@ -69,7 +69,8 @@ describe('page back button fallbacks', () => {
       window.history.replaceState({ idx: 0 }, '');
       renderPage([path]);
 
-      fireEvent.click(screen.getByRole('button', { name: /back/i }));
+      const header = screen.getByRole('banner');
+      fireEvent.click(within(header).getByRole('button', { name: /^back$/i }));
 
       expect(screen.getByTestId(fallbackTestId)).toBeInTheDocument();
     },
@@ -79,7 +80,8 @@ describe('page back button fallbacks', () => {
     window.history.replaceState({ idx: 1 }, '');
     renderPage(['/diary', '/cash'], 1);
 
-    fireEvent.click(screen.getByRole('button', { name: /back/i }));
+    const header = screen.getByRole('banner');
+    fireEvent.click(within(header).getByRole('button', { name: /^back$/i }));
 
     expect(screen.getByTestId('route-diary')).toBeInTheDocument();
   });
