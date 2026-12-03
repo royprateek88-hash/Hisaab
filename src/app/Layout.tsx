@@ -170,7 +170,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 }
                 openAddExpense(undefined, undefined, { startVoice: true });
               }}
-              className="pressable pointer-events-auto flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-pill bg-ink-fill text-white shadow-float"
+              className="pressable pointer-events-auto flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-pill border border-line bg-white text-on-accent shadow-float"
             >
               <Mic className="h-5 w-5" aria-hidden="true" />
             </button>
